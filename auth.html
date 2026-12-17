@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoveX — Login / Signup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #0a0a0f; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .auth-container { width: 100%; max-width: 420px; background: #15151f; padding: 40px 30px; border-radius: 25px; border: 1px solid #222; box-shadow: 0 0 60px rgba(0,230,118,0.15); }
+  .logo { text-align: center; font-size: 32px; font-weight: 800; color: #00e676; margin-bottom: 10px; }
+  .logo span { color: #fff; }
+  .subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 30px; }
+  .tabs { display: flex; background: #0a0a0f; border-radius: 30px; padding: 5px; margin-bottom: 25px; }
+  .tab { flex: 1; padding: 10px; text-align: center; border-radius: 25px; cursor: pointer; font-weight: 600; color: #888; transition: .3s; }
+  .tab.active { background: #00e676; color: #000; }
+  .role-toggle { display: flex; gap: 10px; margin-bottom: 20px; }
+  .role-btn { flex: 1; padding: 12px; border-radius: 12px; border: 2px solid #333; background: transparent; color: #888; cursor: pointer; font-weight: 600; transition: .3s; }
+  .role-btn.active { border-color: #00e676; color: #00e676; background: rgba(0,230,118,0.1); }
+  input { width: 100%; padding: 14px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #333; background: #0a0a0f; color: #fff; font-size: 15px; }
+  input:focus { outline: none; border-color: #00e676; }
+  .btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: #00e676; color: #000; font-weight: 700; font-size: 16px; cursor: pointer; transition: .3s; }
+  .btn:hover { background: #00c853; }
+  .form { display: none; }
+  .form.active { display: block; }
+  .forgot { text-align: right; color: #00e676; font-size: 13px; margin-bottom: 15px; text-decoration: none; display: block; }
+  .back { text-align: center; margin-top: 20px; color: #888; font-size: 14px; }
+  .back a { color: #00e676; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="auth-container">
+  <div class="logo">Move<span>X</span></div>
+  <p class="subtitle">Your ride, your way.</p>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('login')">Login</div>
+    <div class="tab" onclick="showTab('signup')">Signup</div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="form active" id="loginForm">
+    <div class="role-toggle">
+      <button class="role-btn active" onclick="setRole(this, 'rider')">🧍 Rider</button>
+      <button class="role-btn" onclick="setRole(this, 'driver')">🚗 Driver</button>
+    </div>
+    <input type="email" placeholder="Email or Phone">
+    <input type="password" placeholder="Password">
+    <a href="#" class="forgot">Forgot password?</a>
+    <button class="btn">Login</button>
+  </div>
+
+  <!-- SIGNUP -->
+  <div class="form" id="signupForm">
+    <div class="role-toggle">
+      <button class="role-btn active" onclick="setRole(this, 'rider')">🧍 Rider</button>
+      <button class="role-btn" onclick="setRole(this, 'driver')">🚗 Driver</button>
+    </div>
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email">
+    <input type="tel" placeholder="Phone Number">
+    <input type="password" placeholder="Password">
+    <input type="password" placeholder="Confirm Password">
+    <button class="btn">Create Account</button>
+  </div>
+
+  <p class="back"><a href="index.html">← Back to Home</a></p>
+</div>
+
+<script>
+  function showTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+    document.getElementById('signupForm').classList.toggle('active', tab === 'signup');
+  }
+  function setRole(btn, role) {
+    btn.parentElement.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
