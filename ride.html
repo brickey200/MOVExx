@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoveX — Book a Ride</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #0a0a0f; color: #fff; display: flex; height: 100vh; overflow: hidden; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 380px; background: #15151f; padding: 25px; overflow-y: auto;
+    border-right: 1px solid #222; display: flex; flex-direction: column;
+  }
+  .logo { font-size: 26px; font-weight: 800; color: #00e676; margin-bottom: 25px; }
+  .logo span { color: #fff; }
+  h2 { font-size: 20px; margin-bottom: 20px; }
+  label { display: block; margin-bottom: 8px; color: #ccc; font-size: 13px; font-weight: 600; }
+  input, select {
+    width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 10px;
+    border: 1px solid #333; background: #0a0a0f; color: #fff; font-size: 14px;
+  }
+  input:focus, select:focus { outline: none; border-color: #00e676; }
+  .btn {
+    width: 100%; padding: 14px; border-radius: 12px; border: none;
+    background: #00e676; color: #000; font-weight: 700; font-size: 16px;
+    cursor: pointer; transition: .3s;
+  }
+  .btn:hover { background: #00c853; }
+  .fare-box {
+    background: #0a0a0f; border-radius: 12px; padding: 15px; margin: 15px 0;
+    border: 1px solid #222;
+  }
+  .fare-box p { color: #888; font-size: 13px; margin-bottom: 8px; }
+  .fare-box h3 { color: #00e676; font-size: 28px; }
+  .ride-types { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+  .ride-type {
+    padding: 12px; border-radius: 10px; border: 2px solid #333;
+    background: transparent; color: #ccc; cursor: pointer; text-align: center;
+    font-size: 13px; transition: .3s;
+  }
+  .ride-type.active { border-color: #00e676; color: #00e676; background: rgba(0,230,118,0.1); }
+  .ride-type .emoji { font-size: 22px; display: block; margin-bottom: 4px; }
+
+  /* Map */
+  #map { flex: 1; height: 100vh; }
+  .back-link { text-align: center; margin-top: 15px; }
+  .back-link a { color: #00e676; text-decoration: none; font-size: 13px; }
+
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: 50%; }
+    #map { height: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo">Move<span>X</span></div>
+  <h2>Book a Ride</h2>
+
+  <label>Pickup Location</label>
+  <input type="text" id="pickup" placeholder="e.g. Lahore, Pakistan" value="Lahore, Pakistan">
+
+  <label>Drop-off Location</label>
+  <input type="text" id="dropoff" placeholder="e.g. Gulberg, Lahore">
+
+  <label>Ride Type</label>
+  <div class="ride-types">
+    <div class="ride-type active" data-type="bike" data-base="50" data-perkm="15">
+      <span class="emoji">🏍️</span>Bike
+    </div>
+    <div class="ride-type" data-type="mini" data-base="100" data-perkm="25">
+      <span class="emoji">🚗</span>Mini
+    </div>
+    <div class="ride-type" data-type="sedan" data-base="150" data-perkm="35">
+      <span class="emoji">🚙</span>Sedan
+    </div>
+    <div class="ride-type" data-type="suv" data-base="250" data-perkm="50">
+      <span class="emoji">🚐</span>SUV
+    </div>
+  </div>
+
+  <div class="fare-box">
+    <p>Estimated Fare</p>
+    <h3 id="fare">Rs 0</h3>
+  </div>
+
+  <button class="btn" onclick="bookRide()">Book Ride</button>
+
+  <div class="back-link"><a href="index.html">← Back to Home</a></div>
+</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // Initialize map (Lahore)
+  const map = L.map('map').setView([31.5204, 74.3587], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  let pickupMarker = null;
+  let dropMarker = null;
+  let routeLine = null;
+
+  // Default pickup marker
+  pickupMarker = L.marker([31.5204, 74.3587]).addTo(map)
+    .bindPopup('Pickup').openPopup();
+
+  let selectedType = document.querySelector('.ride-type.active');
+  let distanceKm = 10; // default distance for demo
+
+  function calculateFare() {
+    const base = parseInt(selectedType.dataset.base);
+    const perKm = parseInt(selectedType.dataset.perkm);
+    const fare = base + (perKm * distanceKm);
+    document.getElementById('fare').textContent = 'Rs ' + fare;
+  }
+
+  // Ride type selection
+  document.querySelectorAll('.ride-type').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ride-type').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedType = btn;
+      calculateFare();
+    });
+  });
+
+  // Simulate dropoff marker + route when dropoff input changes
+  document.getElementById('dropoff').addEventListener('change', (e) => {
+    if (!e.target.value) return;
+
+    // Random nearby location for demo
+    const lat = 31.5204 + (Math.random() - 0.5) * 0.1;
+    const lng = 74.3587 + (Math.random() - 0.5) * 0.1;
+
+    if (dropMarker) map.removeLayer(dropMarker);
+    dropMarker = L.marker([lat, lng]).addTo(map).bindPopup('Drop-off');
+
+    // Draw route line
+    if (routeLine) map.removeLayer(routeLine);
+    routeLine = L.polyline([[31.5204, 74.3587], [lat, lng]], {
+      color: '#00e676', weight: 4, dashArray: '8, 8'
+    }).addTo(map);
+
+    // Fit bounds
+    map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
+
+    // Calculate approximate distance (km)
+    distanceKm = Math.round(map.distance([31.5204, 74.3587], [lat, lng]) / 1000);
+    if (distanceKm < 1) distanceKm = 1;
+    calculateFare();
+  });
+
+  function bookRide() {
+    const dropoff = document.getElementById('dropoff').value;
+    if (!dropoff) {
+      alert('Please enter a drop-off location!');
+      return;
+    }
+    const fare = document.getElementById('fare').textContent;
+    alert(`✅ Ride Booked!\n\nType: ${selectedType.dataset.type.toUpperCase()}\nDrop-off: ${dropoff}\nDistance: ${distanceKm} km\nFare: ${fare}\n\nYour driver will arrive in 3 minutes.`);
+  }
+
+  calculateFare();
+</script>
+</body>
+  </html>
