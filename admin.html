@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoveX — Admin Panel</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #0a0a0f; color: #fff; display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .admin-sidebar {
+    width: 240px; background: #15151f; padding: 25px 15px;
+    border-right: 1px solid #222; position: fixed; height: 100vh;
+  }
+  .logo { font-size: 24px; font-weight: 800; color: #00e676; margin-bottom: 30px; padding-left: 10px; }
+  .logo span { color: #fff; }
+  .admin-sidebar a {
+    display: block; padding: 12px 15px; color: #888; text-decoration: none;
+    border-radius: 10px; margin-bottom: 5px; font-size: 14px; transition: .3s;
+  }
+  .admin-sidebar a:hover, .admin-sidebar a.active {
+    background: rgba(0,230,118,0.1); color: #00e676;
+  }
+
+  /* Main */
+  .admin-main { margin-left: 240px; padding: 30px; flex: 1; }
+  h1 { font-size: 26px; margin-bottom: 25px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+  .stat {
+    background: #15151f; padding: 25px; border-radius: 15px; border: 1px solid #222;
+  }
+  .stat p { color: #888; font-size: 13px; margin-bottom: 8px; }
+  .stat h2 { font-size: 32px; color: #00e676; }
+  .stat .emoji { font-size: 30px; margin-bottom: 10px; }
+
+  table { width: 100%; border-collapse: collapse; background: #15151f; border-radius: 15px; overflow: hidden; }
+  th, td { padding: 15px; text-align: left; font-size: 14px; }
+  th { background: #1a1a25; color: #888; font-weight: 600; }
+  tr { border-bottom: 1px solid #222; }
+  tr:last-child { border-bottom: none; }
+  .status { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .status.completed { background: rgba(0,230,118,0.15); color: #00e676; }
+  .status.ongoing { background: rgba(255,193,7,0.15); color: #ffc107; }
+  .status.cancelled { background: rgba(255,82,82,0.15); color: #ff5252; }
+
+  @media (max-width: 768px) {
+    .admin-sidebar { width: 60px; }
+    .admin-sidebar a span { display: none; }
+    .admin-main { margin-left: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="admin-sidebar">
+  <div class="logo">Move<span>X</span></div>
+  <a href="#" class="active">📊 Dashboard</a>
+  <a href="#">🧍 Riders</a>
+  <a href="#">🚗 Drivers</a>
+  <a href="#">🛣️ Rides</a>
+  <a href="#">💰 Payments</a>
+  <a href="#">⚙️ Settings</a>
+  <a href="index.html">🏠 Home</a>
+</div>
+
+<div class="admin-main">
+  <h1>Dashboard</h1>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="emoji">🧍</div>
+      <p>Total Riders</p>
+      <h2>1,248</h2>
+    </div>
+    <div class="stat">
+      <div class="emoji">🚗</div>
+      <p>Active Drivers</p>
+      <h2>312</h2>
+    </div>
+    <div class="stat">
+      <div class="emoji">🛣️</div>
+      <p>Rides Today</p>
+      <h2>87</h2>
+    </div>
+    <div class="stat">
+      <div class="emoji">💰</div>
+      <p>Revenue Today</p>
+      <h2>Rs 45K</h2>
+    </div>
+  </div>
+
+  <h2 style="margin-bottom: 15px; font-size: 20px;">Recent Rides</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ride ID</th>
+        <th>Rider</th>
+        <th>Driver</th>
+        <th>Route</th>
+        <th>Fare</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>#1001</td>
+        <td>Ali Khan</td>
+        <td>Ahmed Raza</td>
+        <td>Lahore → Gulberg</td>
+        <td>Rs 320</td>
+        <td><span class="status completed">Completed</span></td>
+      </tr>
+      <tr>
+        <td>#1002</td>
+        <td>Sara Ahmed</td>
+        <td>Bilal Malik</td>
+        <td>DHA → Model Town</td>
+        <td>Rs 540</td>
+        <td><span class="status ongoing">Ongoing</span></td>
+      </tr>
+      <tr>
+        <td>#1003</td>
+        <td>Usman Tariq</td>
+        <td>—</td>
+        <td>Johar Town → Airport</td>
+        <td>Rs 850</td>
+        <td><span class="status cancelled">Cancelled</span></td>
+      </tr>
+      <tr>
+        <td>#1004</td>
+        <td>Fatima Noor</td>
+        <td>Kamran Ali</td>
+        <td>Anarkali → Liberty</td>
+        <td>Rs 210</td>
+        <td><span class="status completed">Completed</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
