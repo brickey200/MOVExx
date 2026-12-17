@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoveX — Become a Driver</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #0a0a0f; color: #fff; padding: 40px 20px; }
+  .container { max-width: 600px; margin: 0 auto; background: #15151f; padding: 40px 30px; border-radius: 25px; border: 1px solid #222; }
+  .logo { text-align: center; font-size: 32px; font-weight: 800; color: #00e676; margin-bottom: 10px; }
+  .logo span { color: #fff; }
+  h1 { text-align: center; font-size: 26px; margin-bottom: 10px; }
+  .subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 30px; }
+  label { display: block; margin-bottom: 8px; color: #ccc; font-size: 14px; font-weight: 600; }
+  input, select { width: 100%; padding: 14px; margin-bottom: 20px; border-radius: 12px; border: 1px solid #333; background: #0a0a0f; color: #fff; font-size: 15px; }
+  input:focus, select:focus { outline: none; border-color: #00e676; }
+  .row { display: flex; gap: 15px; }
+  .row > div { flex: 1; }
+  .upload { border: 2px dashed #333; padding: 25px; text-align: center; border-radius: 12px; margin-bottom: 20px; color: #888; cursor: pointer; transition: .3s; }
+  .upload:hover { border-color: #00e676; color: #00e676; }
+  .btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: #00e676; color: #000; font-weight: 700; font-size: 16px; cursor: pointer; transition: .3s; }
+  .btn:hover { background: #00c853; }
+  .back { text-align: center; margin-top: 20px; color: #888; font-size: 14px; }
+  .back a { color: #00e676; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">Move<span>X</span></div>
+  <h1>Become a Driver</h1>
+  <p class="subtitle">Earn money on your own schedule</p>
+
+  <label>Full Name</label>
+  <input type="text" placeholder="Enter your full name">
+
+  <label>Phone Number</label>
+  <input type="tel" placeholder="03XX-XXXXXXX">
+
+  <label>CNIC Number</label>
+  <input type="text" placeholder="XXXXX-XXXXXXX-X">
+
+  <label>Driving License Number</label>
+  <input type="text" placeholder="Enter license number">
+
+  <label>Vehicle Type</label>
+  <select>
+    <option>Bike</option>
+    <option>Mini (Hatchback)</option>
+    <option>Sedan</option>
+    <option>SUV</option>
+  </select>
+
+  <div class="row">
+    <div>
+      <label>Vehicle Make</label>
+      <input type="text" placeholder="Toyota">
+    </div>
+    <div>
+      <label>Vehicle Model</label>
+      <input type="text" placeholder="Corolla">
+    </div>
+  </div>
+
+  <label>Vehicle Registration Number</label>
+  <input type="text" placeholder="ABC-1234">
+
+  <label>Upload Documents</label>
+  <div class="upload">📄 Click to upload CNIC, License, Registration</div>
+
+  <button class="btn">Submit Application</button>
+
+  <p class="back"><a href="index.html">← Back to Home</a></p>
+</div>
+</body>
+</html>
